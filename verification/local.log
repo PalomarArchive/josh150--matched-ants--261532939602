@@ -1,0 +1,12 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Build completed successfully.
+Challenge definitions and the five statements match the proofs.
+All 11 Lean files use the module system. No forbidden terms outside the Challenge holes.
+'MatchedAnts.matched_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchedAnts.every_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchedAnts.paired_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchedAnts.prefix_highway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchedAnts.slow_highway' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker replayed Solution and all eight proof modules.
+Lean runs match the independent Python model.
+Local checks passed.

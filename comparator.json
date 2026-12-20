@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MatchedAnts.matched_pair",
+    "MatchedAnts.every_weight",
+    "MatchedAnts.paired_return",
+    "MatchedAnts.prefix_highway",
+    "MatchedAnts.slow_highway"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

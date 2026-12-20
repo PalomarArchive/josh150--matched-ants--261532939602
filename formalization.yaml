@@ -1,0 +1,173 @@
+version: "v0.4"
+project:
+  name: "Same statistics, opposite fates: matched Langton ants"
+  authors: ["Josh Miller"]
+  responsible_maintainers: ["Josh Miller"]
+  license: MIT
+  description: >-
+    An infinite family of pairs of generalized Langton ants. On every torus
+    with even sides at least four, under uniform counting in one parity sector,
+    the visible histories of the two ants have equal laws through four moves
+    and different laws at five. From a blank plane one ant travels forever with
+    period 18 and the other returns to its starting position and heading
+    infinitely often. Supporting theorems cover every rational weight between
+    zero and one, returns for all even words of aligned equal pairs, highways
+    for all words starting LLRLLR or RRLRRL, and a 15-letter word with a
+    period 38 highway.
+classification:
+  arxiv: ["math.DS", "nlin.CG", "cs.DM"]
+  msc2020: ["37B15", "68Q80", "82B20"]
+sources:
+  - title: "One equilibrium map, two different fates on a blank plane (internal draft)"
+    type: other
+    relationship: other
+    location: "Unpublished project file ant-highway-separation/REPORT.md, SHA-256 c4bcc7ae3eef37a7bf48e2f6166ea2037bac44ecd7a7f0bca96f5799860aff75"
+    note: >-
+      Internal working draft, not an earlier presentation. OpenAI GPT-6.3 Astra
+      (Codex) wrote it for this project on 17 December 2026 in session
+      01a28585-b2fa-77b0-bf8f-ca4e7e13d126. It is marked as a private review and
+      was never shared outside the project. It contains the written argument for
+      the family in matched_pair and every_weight, and finite certificates for
+      the highways. To our knowledge the following are first presented in this
+      formalization: the comparison in matched_pair, the weights in every_weight,
+      the proof in prefix_highway from a blank grid for every continuation, and
+      the period 38 highway in slow_highway. Infinite returns and the period 18
+      highway were already known. See the sources below.
+  - title: "Three blank-plane highway proofs in Lean 4 (internal draft)"
+    type: other
+    relationship: other
+    location: "Unpublished project file ant-highway-separation/round-03/REPORT.md, SHA-256 1f618fd3226bb94e304614971d478176fceaf282e060ae226762747f03578123"
+    note: >-
+      Internal report from the same session and day, never shared outside the
+      project. It describes the first Lean proofs for the exact words RRLRRL,
+      LLRLLR and LLRRRLRLRRRRRRR. This package ports them and extends the first
+      two to every continuation.
+  - title: "Further Travels with My Ant"
+    authors: ["David Gale", "Jim Propp", "Scott Sutherland", "Serge Troubetzkoy"]
+    type: paper
+    relationship: adapts
+    location: "https://arxiv.org/abs/math/9501233"
+    note: >-
+      Section 4, Lemmas 1 and 2. The authors credit Bernd Rümmler and
+      Troubetzkoy for the first proofs, reworked by Propp. paired_return proves the aligned-pair case of
+      their even run-length theorem, and the returning ant in matched_pair uses
+      it. Their theorem also covers runs that are even only in cyclic order. A
+      parity count replaces the Jordan curve theorem. The paper already remarks
+      that the full force of that theorem is not needed.
+  - title: "Ants on the highway"
+    authors: ["Anahí Gajardo", "Victor H. Lutfalla", "Michaël Rao"]
+    type: paper
+    relationship: independently-proves
+    location: "https://arxiv.org/abs/2409.10124"
+    note: >-
+      Section 4, Theorem 1 and Remark 2. The overlap is the period 18 highway of
+      LLR, which is the same cyclic ant as LLRLLR. They construct it from a
+      chosen pattern. prefix_highway starts from a blank grid and allows any
+      later letters. Their highways for longer words are not formalized here.
+  - title: "Maximal Separated Phase Clocks and Spatial Charges for Cyclic Langton Ants"
+    authors: ["Hao Ke"]
+    type: paper
+    relationship: background
+    location: "https://doi.org/10.5281/zenodo.23844710"
+    note: "Section 6, Theorem 6.1, gives the face parities. The sector fixes the one for left turns."
+  - title: "Recurrence properties of Lorentz lattice gas cellular automata"
+    authors: ["L. A. Bunimovich", "S. E. Troubetzkoy"]
+    type: paper
+    relationship: background
+    location: "https://doi.org/10.1007/BF01049035"
+    note: "Cited by Gale and coauthors for the theorem that ant tracks are unbounded. Not read for this project. No open copy was found on 19 December 2026."
+  - title: "Turmite rule census"
+    authors: ["Tim McNamara"]
+    type: other
+    relationship: background
+    location: "https://github.com/timclicks/turmite-autoresearch/blob/e380b1ee9190a018428fb4fe224582035bc06da7/research-outputs/data-papers/rule-census/rule_census.csv"
+    note: >-
+      Computational survey of words up to length 12. It records a highway of
+      period 18 and drift (1,1) for all 127 listed words starting RRLRRL. This
+      is an earlier observation, from finite runs, of the behavior proved in
+      prefix_highway. The 15-letter word in slow_highway is beyond its range.
+  - title: "Turmite experiments, frontier results"
+    authors: ["Tim McNamara"]
+    type: other
+    relationship: background
+    location: "https://github.com/timclicks/turmite-autoresearch/blob/e380b1ee9190a018428fb4fe224582035bc06da7/notes/frontier-results.md"
+    note: "Reports words that share the path of RRL in finite runs."
+related_formalizations:
+  - id: "https://github.com/josh150/langton-separated-clocks/commit/806a0a70184d3d6ba757c52768dc4f0355b20c9b"
+    relationship: other
+    note: "Josh Miller, Optimal separated clocks for cyclic Langton ants. The same ant model with a different question. No proofs are imported from it."
+status:
+  scope: >-
+    Admissible pairs have m at least three and n even with n at least 2m+4. The
+    sector fixes the arrival class and only the left-turn parity. Return
+    frequency, excursion size and minimality of the stated times are not
+    addressed. Priority of the combined statement is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra (Codex)", "Anthropic Claude Opus 5.5"]
+      framework: "Josh Miller’s Wander project and follow-up AI sessions"
+      tool_setup: >-
+        A Wander agent recorded the RRLRRL prefix behavior. GPT-6.3 Astra in
+        Codex wrote the family argument and the first Lean proofs of three
+        highways. Claude Opus 5.5 in Claude Code proved the family in Lean,
+        supplied the parity step, ported the highway proofs to the module
+        system, searched for earlier work and prepared the interface.
+      prompting_notes: "Prove the written family theorem in Lean without extra hypotheses, then package it with the highway certificates."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local Lean and remote model inference"
+  notes: >-
+    Josh Miller directed the project and is its responsible maintainer.
+    AI systems generated the mathematical arguments, exposition and proof code.
+    Human names in this metadata record project credit and responsibility,
+    not a claim of copyright in AI-generated expression. The MIT permission
+    applies only to copyright Josh Miller holds in the project's own materials;
+    third-party material and dependencies retain their original terms and notices.
+    See NOTICE for scope and retained credits.
+review:
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude Opus 5.5"]
+  notes: >-
+    On 19 December 2026 a separate session of the model that prepared the
+    package compared the five statements with the documents, wrote its own
+    simulation and tested the check scripts. It found no wrong statement. Its
+    corrections to the documents and scripts were then applied. It did not
+    read the Lean proofs line by line. No person has independently reviewed
+    the work. Counts exclude the five intentional Challenge holes.
+fidelity:
+  divergences: >-
+    The README describes phases as visit counts. Lean stores each phase in
+    Fin n. Laws are ratios of finite cardinalities. The visible state records
+    the face on the ant's right and its heading, which determine its position.
+alignment:
+  statements:
+    - source: "README, The five theorems, 1"
+      lean: MatchedAnts.matched_pair
+      module: Solution
+      status: proved
+      note: "Main result. Words, invariant sector, equal laws through four moves, different laws at five, escape and infinite returns."
+    - source: "README, The five theorems, 2"
+      lean: MatchedAnts.every_weight
+      module: Solution
+      status: proved
+      note: "Every rational strictly between zero and one is the weight of an allowed pair."
+    - source: "README, The five theorems, 3"
+      lean: MatchedAnts.paired_return
+      module: Solution
+      status: proved
+      note: "Aligned-pair case of the recurrence theorem of Gale and coauthors."
+    - source: "README, The five theorems, 4"
+      lean: MatchedAnts.prefix_highway
+      module: Solution
+      status: proved
+      note: "Period 18 highways from blank for every continuation of LLRLLR and RRLRRL."
+    - source: "README, The five theorems, 5"
+      lean: MatchedAnts.slow_highway
+      module: Solution
+      status: proved
+      note: "Period 38 highway from blank for one 15-letter word."

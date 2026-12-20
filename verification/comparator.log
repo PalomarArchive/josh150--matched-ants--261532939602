@@ -1,0 +1,81 @@
+Linux aarch64
+Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+bubblewrap 0.12.0
+04047d685a4500a70b79a71727a8318feff7f67cf677d3c1a88d1f63114ced15  Challenge.lean
+90f3c04d666118d11e3ee94703708c75cc0776058b87e82fa161d175bd520706  Solution.lean
+c918c1acfa5cb1961ea587656b161f49a743c36f2b8dbf928e96055e42a1d123  MatchedAnts/Defs.lean
+71d265f614139b6429834efa669d96e9c7e4b34727c64f1f9f2feaa4a8e9dccf  MatchedAnts/Escape.lean
+eeeeb65ef5b8dbab80195d458049ab2826d7bfbd0a07bdd49836122438640fee  MatchedAnts/Main.lean
+22a7e399333c50f31213960fce2c0cb8038f136cd40031a8e68665e6bb05cbb9  MatchedAnts/Marks.lean
+b36d8792dc7cc3dc2efbb2ad2be464471a0077b719ed0e59dab7ccfbdddb0869  MatchedAnts/Plane.lean
+8521a019443876aac9108d19a12f43c8676a9bd3afd86d51bedcf0e4f2260df1  MatchedAnts/Return.lean
+86e407ea33232b2eb7cff34f15247971dc9c4bbdc82afdf7a18d965e1299d35a  MatchedAnts/Torus.lean
+196dd7e9106a61876169d1307df7fb76af8cb60a2c67bede359842b66ea4da4a  MatchedAnts/Words.lean
+7539f24ff7714ba2d2178729d19608c09dae08d3b88536a9dd122650df48c48d  comparator.json
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+e00f0ad8709341252930af21c82ae1cb6a3273b8cd2bbe6b6c7d135f213e22fc  lake-manifest.json
+9dc4f7486a5b882ac043aea20518314221fa54d8b16cb750345f168566f5ffb9  lakefile.toml
++ bash scripts/compare.sh
+Resolving dependencies
+Building Challenge
+⚠ [2387/2389] Built Challenge (786ms)
+warning: Challenge.lean:197:8: declaration uses `sorry`
+warning: Challenge.lean:212:8: declaration uses `sorry`
+warning: Challenge.lean:218:8: declaration uses `sorry`
+warning: Challenge.lean:225:8: declaration uses `sorry`
+warning: Challenge.lean:233:8: declaration uses `sorry`
+Build completed successfully (2389 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MatchedAnts.matched_pair, MatchedAnts.every_weight, MatchedAnts.paired_return, MatchedAnts.prefix_highway, MatchedAnts.slow_highway, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+✔ [2540/2558] Built MatchedAnts.Defs (777ms)
+✔ [2542/2558] Built MatchedAnts.Plane (543ms)
+✔ [2544/2558] Built MatchedAnts.Marks (559ms)
+⚠ [2546/2558] Built MatchedAnts.Torus (4.1s)
+warning: MatchedAnts/Torus.lean:287:84: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MatchedAnts/Torus.lean:297:84: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MatchedAnts/Torus.lean:287:84: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MatchedAnts/Torus.lean:288:14: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MatchedAnts/Torus.lean:297:84: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MatchedAnts/Torus.lean:298:14: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [2548/2558] Built MatchedAnts.Words (5.4s)
+✔ [2550/2558] Built MatchedAnts.Return (6.7s)
+✔ [2552/2558] Built MatchedAnts.Escape (49s)
+✔ [2554/2558] Built MatchedAnts.Main (1.7s)
+✔ [2556/2558] Built Solution (492ms)
+Build completed successfully (2558 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MatchedAnts.matched_pair, MatchedAnts.every_weight, MatchedAnts.paired_return, MatchedAnts.prefix_highway, MatchedAnts.slow_highway, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.MatchedAnts.Escape.0.MatchedAnts.Escape.long_cert._proof_1_1: lean4lean took 15838
+[anonymous]:thmDecl _private.MatchedAnts.Escape.0.MatchedAnts.Escape.long_cert._proof_1_2: lean4lean took 9114
+[anonymous]:thmDecl _private.MatchedAnts.Escape.0.MatchedAnts.Escape.long_highway._proof_1_1: lean4lean took 7684
+checked 10005 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: stats: phases: parse 0.1s (index 0.0s), check 12.5s
+con-leche: stats: check pool: 12.595s wall, 4 workers, 10008 records, busy 28.678s (56.9%); tail 10.870s after the last start, 4 busy then, 21.781s worker-time in it (50.0%)
+con-leche: stats: slowest checks: 11.140s theorem _private.MatchedAnts.Escape.0.MatchedAnts.Escape.long_cert._proof_1_1 (#9995)
+con-leche: stats: peak RSS 2.61 GiB
+con-leche: accepted 10008 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 10008 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
